@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:local_notification/notification_service_local.dart';
+import 'package:local_notification/test.notification.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await NotificationService.init();
   runApp(const MyApp());
 }
 
@@ -9,8 +13,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      home: const Scaffold(body: Center(child: Text('Hello, Flutter!'))),
-    );
+    return MaterialApp(home: testNotification());
   }
 }
