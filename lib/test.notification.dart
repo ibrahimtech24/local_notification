@@ -8,13 +8,10 @@ class testNotification extends StatelessWidget {
   Widget build(BuildContext context) {
     return Center(
       child: ElevatedButton(
-        onPressed: () {
-          // NotificationService.init();
-          NotificationService.show(
-            "سڵاو",
-            "ئەم نۆتیفیکەیشنێکە لە فلاتەر دا دروستکراوە",
-          );
-        },
+        onPressed: () => NotificationService.show(
+          'سڵاو',
+          'ئەم ئاگادارییە بۆ تاقیکردنەوە دروست کراوە',
+        ),
         child: const Text("نۆتیفیکەیشن بنێرە"),
       ),
     );
