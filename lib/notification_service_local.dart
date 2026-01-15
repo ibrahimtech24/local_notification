@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class NotificationService {
@@ -6,6 +8,15 @@ class NotificationService {
 
   static Future<void> init() async {
     try {
+      // Request permissions for Android 13+
+      if (Platform.isAndroid) {
+        final androidPlugin = _plugin
+            .resolvePlatformSpecificImplementation<
+              AndroidFlutterLocalNotificationsPlugin
+            >();
+        await androidPlugin?.requestNotificationsPermission();
+      }
+
       await _plugin.initialize(
         const InitializationSettings(
           android: AndroidInitializationSettings('ic_launcher'),
@@ -19,6 +30,7 @@ class NotificationService {
       );
       _ready = true;
     } catch (e) {
+      print('Notification init error: $e');
       _ready = false;
     }
   }
