@@ -19,7 +19,7 @@ class NotificationService {
 
       await _plugin.initialize(
         const InitializationSettings(
-          android: AndroidInitializationSettings('ic_launcher'),
+          android: AndroidInitializationSettings('@mipmap/ic_launcher'),
           iOS: DarwinInitializationSettings(
             requestAlertPermission: true,
             requestBadgePermission: true,
@@ -35,21 +35,43 @@ class NotificationService {
     }
   }
 
-  static Future<void> show(String title, String body, {int id = 0}) async {
-    if (!_ready) return;
-    await _plugin.show(
-      id,
-      title,
-      body,
-      const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'ch',
-          'Channel',
-          importance: Importance.max,
+  static Future<void> show(
+    String title,
+    String body, {
+    int id = 0,
+    String? icon,
+  }) async {
+    if (!_ready) {
+      print('Notification service not ready, reinitializing...');
+      await init();
+    }
+
+    try {
+      await _plugin.show(
+        id,
+        title,
+        body,
+        NotificationDetails(
+          android: AndroidNotificationDetails(
+            'channel_id',
+            'Default Channel',
+            channelDescription: 'Default notification channel',
+            importance: Importance.max,
+            priority: Priority.high,
+            playSound: true,
+            icon: icon ?? '@drawable/notification_icon', // ئایکۆنی تایبەت
+          ),
+          iOS: DarwinNotificationDetails(
+            presentAlert: true,
+            presentBadge: true,
+            presentSound: true,
+          ),
         ),
-        iOS: DarwinNotificationDetails(presentAlert: true),
-      ),
-    );
+      );
+      print('Notification shown: $title - $body');
+    } catch (e) {
+      print('Error showing notification: $e');
+    }
   }
 
   static Future<void> cancel(int id) => _plugin.cancel(id);

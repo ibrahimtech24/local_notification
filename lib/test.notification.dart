@@ -11,6 +11,7 @@ class testNotification extends StatelessWidget {
         onPressed: () => NotificationService.show(
           'سڵاو',
           'ئەم ئاگادارییە بۆ تاقیکردنەوە دروست کراوە',
+          icon: '@drawable/notification_icon',
         ),
         child: const Text("نۆتیفیکەیشن بنێرە"),
       ),
